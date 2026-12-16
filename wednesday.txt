@@ -43,3 +43,49 @@ output
 5
 85
 
+2) Answer
+ import java.util.Scanner;
+   class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+         int ln=sc.nextInt();
+        int sum=0;
+        for(int i=0;i<n;i++){
+            int num=arr[i];
+            while(num>0){
+                if(num%10==ln){
+                    sum=sum+arr[i];
+                    break;
+                }
+                num=num/10;
+                }
+              }
+            System.out.println(sum);
+           }
+}
+Array finding min and max
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int max=arr[0]; 
+        int  min=arr[0];
+        for(int i=0;i<n;i++){
+               int num=arr[i];
+                if(num>max)
+                   max=num;
+                 if(max<min)
+                    min=min;
+                 }
+            System.out.println(max);
+            System.out.println(min);
+           }
+           }
