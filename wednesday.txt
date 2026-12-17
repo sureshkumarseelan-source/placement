@@ -44,8 +44,8 @@ output
 85
 
 2) Answer
- import java.util.Scanner;
-   class Main {
+  import java.util.Scanner;
+  class Main {
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
         int n = sc.nextInt();
@@ -66,7 +66,7 @@ output
               }
             System.out.println(sum);
            }
-}
+   }
 Array finding min and max
 import java.util.Scanner;
 class Main {
@@ -82,10 +82,87 @@ class Main {
                int num=arr[i];
                 if(num>max)
                    max=num;
-                 if(max<min)
+                 if(num<min)
                     min=min;
                  }
             System.out.println(max);
             System.out.println(min);
            }
            }
+
+FIND SECOND MAXIMUM METHOD 1
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int mi=0;
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();  
+            int max=Integer.MIN_VALUE,MI=-1;
+            for(int i=0;i<n;i++){
+               if(max<arr[i]){
+                   max=arr[i];
+                   mi=i;
+               }
+                 }
+            max=Integer.MIN_VALUE;
+            for(int i=0;i<n;i++){
+               if(max<arr[i] && i!=mi){
+                   max=arr[i];
+               }
+               
+                 }
+         System.out.println(max);
+            }
+            }
+FIND SECOND MAXIMUM METHOD 2
+  answer
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int mi=0;
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();  
+            int max=Integer.MIN_VALUE,smax=Integer.MIN_VALUE;
+            for(int i=0;i<n;i++){
+               if(max<arr[i]){
+                   smax=max;
+                   max=arr[i];
+               }
+                else if(smax<arr[i] && max>arr[i])
+                smax=arr[i];
+            }
+        System.out.println(smax);
+
+            }
+      }
+Array
+import java.util.Scanner;
+class Array{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+       int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+    int v[]=new int[n];  
+     int k= sc.nextInt();
+        int max=0,mi=0;
+         for(int i=0;i<k;i++){  
+             max=Integer.MIN_VALUE;
+             mi=-1;
+             for(int j=0;j<n;j++){
+                 if(v[j]==0 && max<arr[j]){
+                 max=arr[j];
+                     mi=j;
+        }
+             }v[mi]=1;
+         }
+        System.out.println(max);
+    }
+}
