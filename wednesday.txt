@@ -303,7 +303,91 @@ class Main {
         System.out.println(missing);
     }
 }
-
+2)import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int max=0;
+        for(int i=0;i<n;i++){
+            if(max<arr[i])
+                max=arr[i];
+        }
+        int freq[]=new int[max+1];
+        for(int i=0;i<n;i++)
+             freq[arr[i]]++;
+            int fm=0,mc=0,mi=0;
+             for(int i=0;i<max+1;i++){
+                 if(fm<freq[i]){
+                     fm=freq[i];
+                     mi=i;                    
+                 }
+                 if(fm==freq[i])
+                     mc++;
+             }
+            if(mc>1&& freq[mi]>n/2)
+                System.out.println("Majarity :"+mi);
+            else
+                System.out.println("no majarity");
+        }
+    
+}
+output
+5
+1
+1
+0
+3
+7
+no majarity
+2 D ARRAY
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[][]=new int[n][n];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++)
+            arr[i][j]=sc.nextInt();
+    }
+    int ls=0,us=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(i<j)
+                    us=us+arr[i][j];
+                else if(i>j)
+                    ls=ls+arr[i][j];
+        }
+    }
+     System.out.println(us);
+     System.out.println(ls);
+}
+}
+1)answer
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int m=sc.nextInt();
+        int arr[][]=new int[n][m];
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++)
+                arr[i][j]=sc.nextInt();
+        }     
+        int ls=0,us=0;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<m;j++){
+                System.out.print(arr[j][i]+" ");
+                System.out.println();
+             }
+        }
+    }   
+}
               
 
 
