@@ -806,4 +806,6 @@ public class Main {
         System.out.println(res);
     }
 }
-              
+output
+abc4vdr5
+abcabcabcabcvdrvdrvdrvdrvdr
