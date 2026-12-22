@@ -1227,4 +1227,304 @@ OUTPUT
 120.0
 62.83
 262.83
+homework
+1 – Travel Expense Management System
+answer
+
+import java.util.*;
+
+class TravelExpense {
+
+    double calculateExpense(int distance) {
+        return distance * 12;
+    }
+
+    double calculateExpense(int distance, int days) {
+        return (distance * 12) + (days * 1500);
+    }
+
+    double calculateExpense(int distance, int days, int persons) {
+        return (distance * 12) + (days * 1500)
+                + (persons * days * 500);
+    }
+
+    double calculateDiscount(double amount) {
+        if (amount >= 10000) {
+            return amount * 0.10;
+        }
+        return 0;
+    }
+
+    double calculateFinalAmount(double amount) {
+        return amount - calculateDiscount(amount);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        TravelExpense obj = new TravelExpense();
+
+        double amount = 0;
+
+        if (t == 1) {
+            int distance = sc.nextInt();
+            amount = obj.calculateExpense(distance);
+        }
+        else if (t == 2) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+
+            amount = obj.calculateExpense(distance, days);
+        }
+        else if (t == 3) {
+            int distance = sc.nextInt();
+            int days = sc.nextInt();
+            int persons = sc.nextInt();
+
+            amount = obj.calculateExpense(distance, days, persons);
+        }
+
+        double discount = obj.calculateDiscount(amount);
+        double total = obj.calculateFinalAmount(amount);
+
+        System.out.printf("%.2f%n", amount);
+        System.out.printf("%.2f%n", discount);
+        System.out.printf("%.2f%n", total);
+    }
+}
+4 – Mobile Network Subscription System
+answer
+
+import java.util.*;
+
+class MobileSubscription {
+
+    String customerName;
+    int dataAllowance;
+    int callingAllowance;
+
+    MobileSubscription() {
+        this("Guest", 20, 100);
+    }
+
+    MobileSubscription(String customerName) {
+        this(customerName, 20, 100);
+    }
+
+    MobileSubscription(String customerName, int dataAllowance) {
+        this(customerName, dataAllowance, 100);
+    }
+
+    MobileSubscription(String customerName, int dataAllowance,
+                       int callingAllowance) {
+
+        this.customerName = customerName;
+        this.dataAllowance = dataAllowance;
+        this.callingAllowance = callingAllowance;
+    }
+
+    double calculateSubscriptionCharge() {
+
+        return 99 + (dataAllowance * 10)
+                + (callingAllowance * 0.50);
+    }
+
+    double calculateExtraCharge(int dataUsed, int minutesUsed) {
+
+        double extra = 0;
+
+        if (dataUsed > dataAllowance) {
+            extra += (dataUsed - dataAllowance) * 15;
+        }
+
+        if (minutesUsed > callingAllowance) {
+            extra += (minutesUsed - callingAllowance);
+        }
+
+        return extra;
+    }
+
+    double calculateFinalBill(int dataUsed, int minutesUsed) {
+
+        return calculateSubscriptionCharge()
+                + calculateExtraCharge(dataUsed, minutesUsed);
+    }
+
+    void displaySubscription() {
+
+        System.out.println(customerName);
+
+        System.out.println(dataAllowance + " " + callingAllowance);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        MobileSubscription obj;
+
+        if (t == 1) {
+
+            obj = new MobileSubscription();
+        }
+        else if (t == 2) {
+
+            String name = sc.next();
+
+            obj = new MobileSubscription(name);
+        }
+        else if (t == 3) {
+
+            String name = sc.next();
+            int data = sc.nextInt();
+
+            obj = new MobileSubscription(name, data);
+        }
+        else {
+
+            String name = sc.next();
+            int data = sc.nextInt();
+            int calling = sc.nextInt();
+
+            obj = new MobileSubscription(name, data, calling);
+        }
+
+        int dataUsed = sc.nextInt();
+        int minutesUsed = sc.nextInt();
+
+        obj.displaySubscription();
+
+        double subscription = obj.calculateSubscriptionCharge();
+
+        double extra = obj.calculateExtraCharge(dataUsed, minutesUsed);
+
+        double total = obj.calculateFinalBill(dataUsed, minutesUsed);
+
+        System.out.printf("%.2f%n", subscription);
+        System.out.printf("%.2f%n", extra);
+        System.out.printf("%.2f%n", total);
+    }
+}
+3 – Professional Recruitment Evaluation System
+answer
+
+import java.util.*;
+
+class Candidate {
+
+    String candidateName;
+    double finalScore;
+
+    Candidate(String candidateName, double finalScore) {
+        this.candidateName = candidateName;
+        this.finalScore = finalScore;
+    }
+}
+
+class RecruitmentEvaluator {
+
+    double evaluate(int technical) {
+        return technical;
+    }
+
+    double evaluate(int technical, int communication) {
+        return (technical * 0.70) + (communication * 0.30);
+    }
+
+    double evaluate(int technical, int communication, int practical) {
+        return (technical * 0.50)
+                + (communication * 0.20)
+                + (practical * 0.30);
+    }
+
+    double evaluate(Candidate[] candidates) {
+
+        double sum = 0;
+
+        for (int i = 0; i < candidates.length; i++) {
+            sum += candidates[i].finalScore;
+        }
+
+        return sum / candidates.length;
+    }
+
+    String determineStatus(double score) {
+
+        if (score >= 85) {
+            return "Excellent";
+        }
+        else if (score >= 70) {
+            return "Selected";
+        }
+        else if (score >= 50) {
+            return "Waiting List";
+        }
+        else {
+            return "Rejected";
+        }
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int t = sc.nextInt();
+
+        RecruitmentEvaluator obj = new RecruitmentEvaluator();
+
+        double score = 0;
+
+        if (t == 1) {
+
+            int technical = sc.nextInt();
+            score = obj.evaluate(technical);
+        }
+        else if (t == 2) {
+
+            int technical = sc.nextInt();
+            int communication = sc.nextInt();
+
+            score = obj.evaluate(technical, communication);
+        }
+        else if (t == 3) {
+
+            int technical = sc.nextInt();
+            int communication = sc.nextInt();
+            int practical = sc.nextInt();
+
+            score = obj.evaluate(technical, communication, practical);
+        }
+        else if (t == 4) {
+
+            int n = sc.nextInt();
+
+            Candidate[] candidates = new Candidate[n];
+
+            for (int i = 0; i < n; i++) {
+
+                String name = sc.next();
+                double marks = sc.nextDouble();
+
+                candidates[i] = new Candidate(name, marks);
+            }
+
+            score = obj.evaluate(candidates);
+        }
+
+        System.out.printf("%.2f%n", score);
+        System.out.println(obj.determineStatus(score));
+    }
+}
+
 
