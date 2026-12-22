@@ -990,4 +990,65 @@ class Main {
         System.out.println(count);
     }
 }
+22.12.2026
+tuesday
+
+1) answer
+import java.util.Scanner;
+
+class ElectricityBill {
+    int consumerId;
+    String consumerName;
+    int unitsConsumed;
+
+    void setDetails(int id, String name, int units) {
+        consumerId = id;
+        consumerName = name;
+        unitsConsumed = units;
+    }
+
+    double calculateBill() {
+        double tot = 50;
+        int u = unitsConsumed;
+
+        if (u > 200) {
+            tot = tot + 200 + 300 + (u - 200) * 5;
+        }
+        else if (u > 100) {
+            tot = tot + 200 + (u - 100) * 3;
+        }
+        else {
+            tot = tot + u * 2;
+        }
+
+        return tot;
+    }
+
+    void displayBill() {
+        System.out.println(consumerId + " " + consumerName);
+        System.out.printf("%.2f%n", calculateBill());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        ElectricityBill obj = new ElectricityBill();
+
+        int id = sc.nextInt();
+        String name = sc.next();
+        int units = sc.nextInt();
+
+        obj.setDetails(id, name, units);
+        obj.displayBill();
+    }
+}
+output
+101
+Arun
+80
+101 Arun
+210.00
+
 
