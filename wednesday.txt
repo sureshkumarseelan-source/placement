@@ -2095,5 +2095,225 @@ suresh
 158 suresh
 4500.00
 34500.00
+home work
+1. Intelligent Hotel Reservation System
+answer
+
+import java.util.*;
+
+class HotelRoom {
+    int nights;
+
+    HotelRoom(int nights) {
+        this.nights = nights;
+    }
+
+    double calculateRoomCharge() {
+        return 0;
+    }
+
+    double calculateDiscount() {
+        return 0;
+    }
+
+    double calculateFinalAmount() {
+        return calculateRoomCharge() - calculateDiscount();
+    }
+}
+
+class StandardRoom extends HotelRoom {
+    StandardRoom(int nights) {
+        super(nights);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 1500;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 5 ? calculateRoomCharge() * 0.10 : 0;
+    }
+}
+
+class DeluxeRoom extends HotelRoom {
+    DeluxeRoom(int nights) {
+        super(nights);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 2500;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 4 ? calculateRoomCharge() * 0.15 : 0;
+    }
+}
+
+class LuxurySuite extends HotelRoom {
+    LuxurySuite(int nights) {
+        super(nights);
+    }
+
+    @Override
+    double calculateRoomCharge() {
+        return nights * 5000;
+    }
+
+    @Override
+    double calculateDiscount() {
+        return nights >= 3 ? calculateRoomCharge() * 0.20 : 0;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int category = sc.nextInt();
+        int nights = sc.nextInt();
+
+        HotelRoom room;
+
+        if (category == 1) {
+            room = new StandardRoom(nights);
+        } else if (category == 2) {
+            room = new DeluxeRoom(nights);
+        } else {
+            room = new LuxurySuite(nights);
+        }
+
+        System.out.printf("%.2f%n", room.calculateRoomCharge());
+        System.out.printf("%.2f%n", room.calculateDiscount());
+        System.out.printf("%.2f%n", room.calculateFinalAmount());
+    }
+}
+Secure Digital Wallet Transaction Network
+answer
+
+import java.util.*;
+
+class DigitalWallet {
+    private int walletId;
+    private String ownerName;
+    private long balance;
+
+    private static int successfulTransactions = 0;
+    private static int failedTransactions = 0;
+
+    DigitalWallet(int id, String name, long bal) {
+        walletId = id;
+        ownerName = name;
+        balance = bal;
+    }
+
+    int getWalletId() {
+        return walletId;
+    }
+
+    String getOwnerName() {
+        return ownerName;
+    }
+
+    long getBalance() {
+        return balance;
+    }
+
+    boolean deposit(long amount) {
+        if (amount > 0) {
+            balance += amount;
+            successfulTransactions++;
+            return true;
+        }
+        failedTransactions++;
+        return false;
+    }
+
+    boolean withdraw(long amount) {
+        if (amount > 0 && balance >= amount) {
+            balance -= amount;
+            successfulTransactions++;
+            return true;
+        }
+        failedTransactions++;
+        return false;
+    }
+
+    boolean transfer(DigitalWallet receiver, long amount) {
+        if (receiver != this && amount > 0 && balance >= amount) {
+            balance -= amount;
+            receiver.balance += amount;
+            successfulTransactions++;
+            return true;
+        }
+        failedTransactions++;
+        return false;
+    }
+
+    void displayWallet() {
+        System.out.println(walletId + " " + ownerName + " " + balance);
+    }
+
+    static void displayTransactionSummary() {
+        System.out.println(successfulTransactions + " " + failedTransactions);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int q = sc.nextInt();
+
+        HashMap<Integer, DigitalWallet> map = new HashMap<>();
+        DigitalWallet[] wallets = new DigitalWallet[n];
+
+        for (int i = 0; i < n; i++) {
+            int id = sc.nextInt();
+            String name = sc.next();
+            long balance = sc.nextLong();
+
+            wallets[i] = new DigitalWallet(id, name, balance);
+            map.put(id, wallets[i]);
+        }
+
+        for (int i = 0; i < q; i++) {
+            String type = sc.next();
+
+            boolean result;
+
+            if (type.equals("D")) {
+                int id = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id).deposit(amount);
+
+            } else if (type.equals("W")) {
+                int id = sc.nextInt();
+                long amount = sc.nextLong();
+                result = map.get(id).withdraw(amount);
+
+            } else {
+                int source = sc.nextInt();
+                int destination = sc.nextInt();
+                long amount = sc.nextLong();
+
+                result = map.get(source).transfer(
+                    map.get(destination), amount);
+            }
+
+            System.out.println(result ? "Success" : "Failed");
+        }
+
+        for (DigitalWallet w : wallets) {
+            w.displayWallet();
+        }
+
+        DigitalWallet.displayTransactionSummary();
+    }
+}
 
 
