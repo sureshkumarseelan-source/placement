@@ -2315,5 +2315,180 @@ public class Main {
         DigitalWallet.displayTransactionSummary();
     }
 }
+DATE 24.12.26  thuesday
+REFERNCE TYPE CASTING
+Answer
+import java.util.Scanner;   
+public class sample{
+    
+public static void main(String[] args) {
+     Circle r1 =new Rect();
+      Rect r2=(Rect)r1;
+     r1.get(14);
+     r2.getrect(10,20);
+    r1.print();
+    
+    
+}
+}
+     public class Circle{
+        int res=0;
+        public void get(int r){
+            res=r;
+        }
+        public void print(){
+            System.out.println(3.14*res*res);
+        }
+    }
+    public class Rect extends Circle{
+        int len=0;
+        int br=0;       
+        public void getrect(int l,int b){
+            len=l;
+            br=b;
+        }
+        public void print(){
+            super.print();
+            System.out.println(len*br);
+        }
+    }
+Abstract method
+Answer
+class Demo
+{
+public static void main(String arg[ ])
+{
+Rectangle r=new Rectangle(5,10);
+System.out.println("Area of Rectangle ="+ r.area( ));
+System.out.println("Voulme of Rectangle =" + r.volume( ));
+}
+}
+abstract class Polygon
+{
+int a;
+Polygon(int s)
+{
+a=s;
+}
+abstract double area( );
+abstract double volume( );
+}
+class Rectangle extends Polygon
+{
+double side1, side2;
+Rectangle(double s1, double s2)
+{
+super(4);
+side1 = s1;
+side2 = s2;
+}
+double area( )
+{
+double a;
+a = side1 * side2;
+return a;
+}
+double volume( )
+{
+double V;
+V = 2*side1+2*side2;
+return V;
+}
+}
+  Interface
+Ex
+import java.util.*;
+class Main
+{
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+Vechicle v=new Bike();
+int n=sc.nextInt();
+v.engineType(n);
+break;
+case 2:
+Electric_Vechicle v1=new Bike();
+int cap=sc.nextInt();
+v1.powerCapacity(cap);
+break;
+}
+}
+}
+interface Vechicle
+{
+public void engineType(int n);
+}
+interface Electric_Vechicle
+{
+public void powerCapacity(int c);
+}
+class Bike implements Vechicle,Electric_Vechicle
+{
+public void engineType(int ch)
+{
+if(ch==1)
+System.out.println("Petrol");
+if(ch==2)
+System.out.println("Diesel");
+}
+public void powerCapacity(int c)
+{
+System.out.println("Power Capacity is:"+c);
+}
+}
+My own try 
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc = new Scanner(System.in);
+        int avg=sc.nextInt();
+        switch(ch){
+            case 1:
+            academic s=new Student();
+            int g1=sc.nextInt();
+            s.gradescored(g1);
+            break;
+            case 2:
+            sports s1=new Student();
+            int ach=sc.nextInt();
+            s1.metals(ach);
+            case 3:
+            
+        }
+    }
+    
+}
+ 
+interface academic {
+  public void gradescored(int g1);  
+}
+interface sports{
+    public void metals(int ach);
+}
+class Student implements academic,sports{
+    public void gradescored(int g1){
+        if( g1 >= 90){
+            System.out.println("gold");
+        }
+        else if( g1 >= 70 ){
+              System.out.println("silver");
+        }
+        else{
+            System.out.println("brozne");
+        }
+    }
+    public void metals(int ach){
+        System.out.println("metals achieved in sports "+ach);
+    }
+    
+}
+Collection
+ 
+
 
 
