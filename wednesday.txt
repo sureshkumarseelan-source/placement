@@ -3040,6 +3040,71 @@ class Solution {
                 nums[index] = -nums[index];
             }
         }
+Day Tuesday date 29.12.26
+Wrapper class 
+1)METHOD
+EX
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+         int a=10;
+         String s1="1555";
+         Integer a1=new Integer(a);
+         Integer a2=new Integer(s1);
+        System.out.println(a1+" "+a2);
+    }
+}
+Output
+Main.java:8: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+        Integer a1=new Integer(a);
+                   ^
+Main.java:9: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+         Integer a2=new Integer(s1);
+                    ^
+2 warnings
+10 1555
+2)METHOD
+EX
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+         Integer a1=10;
+         int a=a1.intValue();
+        System.out.println(a);
+    }
+}
+Output
+10
+3)METHOD
+EX
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+         int a=1200;
+          String s1=Integer.toString(a);
+        System.out.println(s1);
+    }
+}
+OUTPUT
+1200
+5)method
+Ex
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        String str="123"
+         Integer i=Integer.valueOf(str);
+        System.out.println(i);
+        }
+    }
+}
+Output
+123
+
+
+
 
         return result;
     }
