@@ -3171,6 +3171,31 @@ str = uin.readLine() ;
 }
 }
 }
+binary searching
+ans
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+          Scanner sc = new Scanner(System.in);
+           int n=sc.nextInt();
+          int arr[]=new int[n];
+          for(int i=0;i<n;i++){
+              arr[i]=sc.nextInt();
+          }
+        System.out.println("ENTER THE KEY");
+        int key=sc.nextInt();
+        for(int i=0;i<n;i++){
+            if(key==arr[i]){
+                System.out.println("found:"+(i+1));
+                System.exit(0);
+            }
+        }
+             System.out.println("not found");
+        
+        }
+    }
+
 
 
 
