@@ -295,6 +295,41 @@ OUTPUT
 23
 09
 [2, 9, 23, 56, 62, 88, 99]
+2)selection sorting
+answer
+import java.util.*;
+class Main{
+    public static void main(String [] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+         arr[i]=sc.nextInt();
+             }
+       for(int i=0;i<n-1;i++){
+        int min=i;
+           for(int j=i;j<n;j++){
+               if(arr[j]<arr[min]){
+                   min=j;
+               }
+                 int swap =arr[i];
+                 arr[i]=arr[min];
+                 arr[min]=swap;
+               
+               }
+            }
+         System.out.println(Arrays.toString(arr));
+     }
+    }
+output
+5
+69
+33
+45
+99
+21
+[21, 33, 45, 69, 99]
+
 
 
 
