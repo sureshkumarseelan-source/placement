@@ -259,4 +259,41 @@ Output
 10 20 20 20 20 30 40
 20
 1 4 4
+SORTING
+1)BUBBLE SORTING
+EXAMPLE
+ANS
+import java.util.*;
+class Main{
+    public static void main(String [] args) {
+        Scanner sc = new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+        }
+       for(int i=0;i<n-1;i++){
+           for(int j=0;j<n-i-1;j++){
+               if(arr[j]>arr[j+1]){
+                   int t=arr[j];
+                   arr[j]=arr[j+1];
+                   arr[j+1]=t;
+               }
+           }
+        }
+        System.out.println(Arrays.toString(arr));
+     }
+    }
+O
+OUTPUT
+7
+56
+62
+88
+99
+2
+23
+09
+[2, 9, 23, 56, 62, 88, 99]
+
 
